@@ -17,6 +17,7 @@ export class Student {
 
   @Column()
   promotion: string;
+  
 
   @JoinTable()
   @ManyToMany(() => Course, (course) => course.students, {

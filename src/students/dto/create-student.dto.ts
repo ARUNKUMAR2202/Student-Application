@@ -11,3 +11,4 @@ export class CreateStudentDto {
   @IsObject({ each: true })
   readonly courses: Course[];
 }
+  

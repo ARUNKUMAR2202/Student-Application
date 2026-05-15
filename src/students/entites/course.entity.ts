@@ -1,5 +1,7 @@
-import { Column, Entity, ManyToMany, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity, JoinTable, ManyToMany, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
 import { Student } from './student.entity';
+import { join } from 'path';
+import { Teacher } from './teacher.entity';
 
 @Entity()
 export class Course {
@@ -9,6 +11,12 @@ export class Course {
   @Column()
   name: string;
 
+  @JoinTable()
   @ManyToMany(() => Student, (student) => student.courses)
   students: Student[];
+
+  @JoinTable()
+  @ManyToMany(() => Teacher, (teacher) => teacher.courses)
+  teachers: Teacher[];
 }
+
